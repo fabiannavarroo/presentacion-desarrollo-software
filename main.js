@@ -202,6 +202,9 @@
       const prefix = numEl.dataset.prefix || '';
       const suffix = numEl.dataset.suffix || '';
 
+      // resetea a 0 antes de animar (HTML guarda el valor final para print mode)
+      numEl.textContent = prefix + '0' + suffix;
+
       gsap.from(cell, {
         y: 60,
         opacity: 0,
@@ -683,6 +686,13 @@
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
+  }
+
+  // bail si modo print: no arrancar GSAP, dejar HTML estático
+  const isPrint = /[?&](print|pdf)(=1)?(&|$)/.test(location.search);
+  if (isPrint) {
+    document.documentElement.classList.add('is-print');
+    return;
   }
 
   if (document.readyState === 'loading') {
