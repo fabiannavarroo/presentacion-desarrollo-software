@@ -661,8 +661,15 @@ button { font-family: inherit; cursor: none; }
 .card__photo {
   flex: 1;
   background-size: cover;
-  background-position: center;
+  background-position: center 25%;
   filter: grayscale(.85) contrast(1.05);
+}
+.card__photo--logo {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: var(--bone);
+  filter: none;
 }
 .card__name {
   font-family: var(--serif);
