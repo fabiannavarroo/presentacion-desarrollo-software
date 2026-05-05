@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Resumen — Grupo 6</title>
+<style>
+  @page {
+    size: A4;
+    margin: 25mm 22mm;
+    @bottom-center {
+      content: counter(page) " / " counter(pages);
+      font-family: Georgia, serif;
+      font-size: 9pt;
+      color: #555;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #fff;
+    color: #1a1a1a;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 11.5pt;
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  h1.doc-title {
+    font-family: Georgia, serif;
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 4mm;
+    border-bottom: 1.5px solid #000;
+    padding-bottom: 3mm;
+  }
+
+  p.doc-sub {
+    font-size: 11pt;
+    color: #333;
+    margin-bottom: 14mm;
+    font-style: italic;
+  }
+
+  h2.persona {
+    font-family: Georgia, serif;
+    font-size: 13pt;
+    font-weight: 700;
+    margin: 9mm 0 1mm;
+    page-break-after: avoid;
+  }
+
+  p.section-ref {
+    font-family: Georgia, serif;
+    font-size: 10pt;
+    font-style: italic;
+    color: #555;
+    margin-bottom: 3mm;
+    page-break-after: avoid;
+  }
+
+  ul.bullets {
+    list-style: none;
+    margin: 0 0 4mm 0;
+    padding: 0;
+  }
+  ul.bullets li {
+    position: relative;
+    padding-left: 6mm;
+    margin-bottom: 1.5mm;
+    font-size: 11pt;
+    line-height: 1.5;
+    page-break-inside: avoid;
+  }
+  ul.bullets li::before {
+    content: '·';
+    position: absolute;
+    left: 1mm;
+    font-weight: 700;
+  }
+  strong { font-weight: 700; }
+  em { font-style: italic; }
+
+  hr.divider {
+    border: 0;
+    border-top: 1px solid #ccc;
+    margin: 8mm 0;
+  }
+
+  h2.sources-title {
+    font-family: Georgia, serif;
+    font-size: 13pt;
+    font-weight: 700;
+    margin: 12mm 0 4mm;
+    border-top: 1px solid #000;
+    padding-top: 4mm;
+    page-break-after: avoid;
+  }
+
+  ol.sources {
+    padding-left: 6mm;
+  }
+  ol.sources li {
+    font-size: 10.5pt;
+    line-height: 1.5;
+    margin-bottom: 2mm;
+  }
+  ol.sources a {
+    color: #1a1a1a;
+    text-decoration: underline;
+    word-break: break-all;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="doc-title">Resumen de aportaciones — Grupo 6</h1>
+<p class="doc-sub">Tema: Demandas de escritores contra OpenAI por entrenamiento de modelos con sus obras.</p>
+
+<h2 class="persona">Esteban García de Marina Metola — Apertura</h2>
+<p class="section-ref">Sección 01 · Portada</p>
+<ul class="bullets">
+  <li>Abrir la presentación con «¿es robo o es progreso?».</li>
+  <li>Plantear la demanda de más de 100 escritores contra OpenAI y Microsoft en NY.</li>
+  <li>Decir la estructura del proyecto y los compañeros.</li>
+</ul>
+
+<h2 class="persona">Diego Ancona Fernández de Alarcón — Perito técnico</h2>
+<p class="section-ref">Secciones 02 Contexto + 03 Cifras</p>
+<ul class="bullets">
+  <li>Explica cómo funciona el entrenamiento de un LLM: datos → tokenización → pesos → modelo final.</li>
+  <li>Identificar el punto de fricción legal: la fase de recolección (Books3, 191k libros pirateados).</li>
+  <li>Ver las cifras del expediente: <strong>191.000 libros</strong>, <strong>17 autores iniciales</strong>, <strong>0 € en licencias</strong>.</li>
+  <li>Prueba de lo anterior: GPT-4 devuelve texto literal del NYT.</li>
+</ul>
+
+<h2 class="persona">Pablo Pérez Casado — Demandantes y cita</h2>
+<p class="section-ref">Secciones 04 Demandantes + 06 Cita</p>
+<ul class="bullets">
+  <li>Habla sobre los demandantes: Silverman, Martin, Grisham, Picoult, Baldacci, Franzen, Connelly.</li>
+  <li>Explicar que la entrada del NYT en diciembre de 2023 hizo que el pleito diera un salto importante.</li>
+  <li>Resumen del argumento compartido: uso sin permiso, sin atribución y sin pago.</li>
+  <li>Leer la cita destacada de la sección 06.</li>
+</ul>
+
+<h2 class="persona">Fabián Alejandro Navarro Fonte — Cronología</h2>
+<p class="section-ref">Sección 05 Cronología</p>
+<ul class="bullets">
+  <li>Recorrer la línea temporal de dos años de litigio (jul. 2023 → abr. 2025).</li>
+  <li>Marca el momento más importante y la entrada del NYT.</li>
+  <li>Explica el giro estratégico de OpenAI: <strong>firmar licencias</strong> ($250M News Corp, AP, FT…).</li>
+  <li>Importante mencionar el dato: consolidación MDL en NY (abr. 2025) y veredicto pendiente.</li>
+</ul>
+
+<h2 class="persona">Raúl León Zapatero — Defensa</h2>
+<p class="section-ref">Sección 07 Defensa</p>
+<ul class="bullets">
+  <li>El punto de vista de OpenAI y Microsoft.</li>
+  <li>Exponer las <strong>tres líneas de defensa</strong>: fair use, precedente Google Books (2015), legitimación a posteriori vía licencias.</li>
+  <li>Mencionar el <strong>Copilot Copyright Commitment</strong> de Microsoft.</li>
+  <li>Mencionar el argumento moral: «sin entrenamiento masivo no hay IA».</li>
+</ul>
+
+<h2 class="persona">Egoitz Aguirregoitia López — Conflictos éticos · IEEE/ACM</h2>
+<p class="section-ref">Sección 08 Ética</p>
+<ul class="bullets">
+  <li>Identificar las <strong>cuatro fracturas morales</strong>: consentimiento, atribución, compensación, transparencia.</li>
+  <li>Conectar el caso con el <strong>IEEE/ACM Software Engineering Code of Ethics</strong>.</li>
+  <li>Introduce el <strong>AI Act UE 2024 · Art. 53</strong> como primera regulación global sobre datos de entrenamiento.</li>
+  <li>Cerrar con la pregunta: «¿cómo se legisla el aprendizaje?».</li>
+</ul>
+
+<h2 class="persona">Daniel Sureda Rodríguez — Veredicto y debate</h2>
+<p class="section-ref">Sección 09 Cierre</p>
+<ul class="bullets">
+  <li>Resumir la posición del grupo.</li>
+  <li>Lanza las <strong>cuatro preguntas de debate</strong>.</li>
+  <li>Debate con la clase.</li>
+  <li>Cierre.</li>
+</ul>
+
+<h2 class="sources-title">Fuentes</h2>
+<ol class="sources">
+  <li><a href="https://www.reuters.com/technology/more-writers-sue-openai-copyright-infringement-over-ai-training-2023-09-11/">Reuters · Authors Guild demanda · Sept. 2023</a> — link del enunciado.</li>
+  <li><a href="https://www.theguardian.com/books/2025/apr/04/us-authors-copyright-lawsuits-against-openai-and-microsoft-combined-in-new-york-with-newspaper-actions">The Guardian · Consolidación NY · Abr. 2025</a> — link del enunciado.</li>
+  <li>NYT v. OpenAI · Diciembre 2023.</li>
+  <li>IEEE/ACM Software Engineering Code of Ethics.</li>
+  <li>AI Act UE · Art. 53.</li>
+  <li>Andersen v. Stability AI · Doe v. GitHub Copilot — casos paralelos.</li>
+</ol>
+
+</body>
+</html>
