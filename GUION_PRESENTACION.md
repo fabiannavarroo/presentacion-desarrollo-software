@@ -1,27 +1,14 @@
 # GUION DE PRESENTACIÓN — GRUPO 6
 **Tema:** Demandas de escritores contra OpenAI por entrenamiento de modelos con sus obras
-**Duración total:** ~10 min + debate
-**Estructura:** 9 secciones web, 7 presentadores
 
 ---
 
-## REGLAS GENERALES
+# ESTEBAN GARCÍA DE MARINA METOLA — APERTURA
+**Sección 01 · Portada** 
 
-- Cada persona habla **80–90 segundos**. Cronometrar en ensayo.
-- Hablar **mirando a la clase, no a la pantalla**.
-- Cada presentador **avanza con flecha ↓** al terminar su sección.
-- Si te quedas en blanco: respira, mira la slide y resume el título.
-- Vestir formal-neutro (juicio temático).
 
----
 
-# 👤 PERSONA 1 — APERTURA / FISCAL
-**Sección §01 · Portada** · ~80s
-
-## Qué hacer
-Abrir la presentación con gancho. Plantar la pregunta del juicio. Anunciar estructura.
-
-## Guion (memorizar idea, no palabras)
+## Guion
 
 > "Buenos días. Imaginad que escribís un libro durante cinco años. Lo publicáis. Sin pediros permiso, una empresa lo coge, lo mete en una máquina, y ahora esa máquina escribe libros parecidos a los vuestros. La vende por suscripción. Vosotros no veis un euro. ¿Es eso robo, o es progreso?
 >
@@ -36,17 +23,13 @@ Abrir la presentación con gancho. Plantar la pregunta del juicio. Anunciar estr
 - Primera demanda: **julio 2023** (Sarah Silverman).
 - OpenAI valorada en >**$150B** en 2024.
 - El caso clave es **Authors Guild v. OpenAI** (Sept 2023, 17 autores).
-
-## Si te preguntan
 - *¿Por qué este tema?* → Porque toca directamente al ingeniero de software: nosotros decidimos qué datos entrenan los modelos.
 
 ---
 
-# 👤 PERSONA 2 — PERITO TÉCNICO
-**Secciones §02 Contexto + §03 Cifras** · ~90s
+# DIEGO ANCONA FERNÁNDEZ DE ALARCÓN
+**Secciones 02 Contexto + 03 Cifras**
 
-## Qué hacer
-Explicar técnicamente cómo se entrena un LLM y mostrar la escala del problema.
 
 ## Guion
 
@@ -65,20 +48,16 @@ Explicar técnicamente cómo se entrena un LLM y mostrar la escala del problema.
 - **GPT-3:** 175 mil millones de parámetros.
 - **NYT demanda:** aportó 100+ ejemplos de regurgitación textual.
 - **Common Crawl + Wikipedia + Books3** = base del entrenamiento.
-
-## Si te preguntan
 - *¿Qué es un token?* → Una pieza mínima de texto, ~4 caracteres o media palabra.
 - *¿Cómo saben qué hay en el dataset?* → OpenAI dejó de publicarlo. Se sabe por filtraciones y por la propia regurgitación del modelo.
 
 ---
 
-# 👤 PERSONA 3 — LOS DEMANDANTES + LECTURA DE LA CITA
-**Secciones §04 Demandantes + §06 Cita** · ~80s total
+# PABLO PÉREZ CASADO — LOS DEMANDANTES + LECTURA DE LA CITA
+**Secciones 04 Demandantes + 06 Cita** 
 
-## Qué hacer
-Poner cara a los demandantes. Cerrar tu parte leyendo la cita destacada con dramatismo.
 
-## Guion §04
+## Guion
 
 > "Detrás del caso hay nombres reconocibles. En **julio de 2023**, Sarah Silverman —la cómica— junto a Christopher Golden y Richard Kadrey, fueron los primeros en demandar.
 >
@@ -90,10 +69,10 @@ Poner cara a los demandantes. Cerrar tu parte leyendo la cita destacada con dram
 >
 > El argumento es uno y compartido: nuestras obras se usaron sin permiso, sin atribución y sin pago, para construir un producto que ahora compite directamente contra nosotros."
 
-## Transición a §06 (cita)
+## Transición a 06 
 > "Permitidme leer una frase que resume el sentimiento de los demandantes."
 
-## Lectura §06 (despacio, dramático)
+## Lectura 06
 
 > *«Robaron el trabajo de mi vida... para construir una máquina... que vendrá a reemplazarme.»*
 >
@@ -103,19 +82,14 @@ Poner cara a los demandantes. Cerrar tu parte leyendo la cita destacada con dram
 - Sarah Silverman: demanda en **Distrito Norte de California**, 7 julio 2023.
 - Authors Guild: 17 autores, demanda en **SDNY** (Southern District NY).
 - NYT: dic 2023, pide miles de millones en daños.
-
-## Si te preguntan
 - *¿Cuánto pueden ganar?* → El estatuto USA permite hasta **$150.000 por obra infringida**. Multiplicado por miles de obras = miles de millones.
 
 ---
 
-# 👤 PERSONA 4 — TIMELINE + ESTADO 2025
-**Sección §05 Cronología** · ~80s
+# FABIÁN ALEJANDRO NAVARRO FONTE — TIMELINE + ESTADO 2025
+**Sección 05 Cronología** 
 
-## Qué hacer
-Recorrer la línea de tiempo visualmente y dejar claro dónde estamos hoy.
-
-## Guion (sigue la línea de la pantalla)
+## Guion 
 
 > "Repasemos dos años de litigio:
 >
@@ -138,17 +112,12 @@ Recorrer la línea de tiempo visualmente y dejar claro dónde estamos hoy.
 - **SDNY** = Southern District of NY.
 - **News Corp deal:** hasta $250M, mayo 2024.
 - **Discovery:** fase donde OpenAI debe entregar info interna sobre datasets.
-
-## Si te preguntan
 - *¿Cuándo se decide?* → Probablemente 2026-2027. Apelaciones pueden estirarlo años.
 
 ---
 
-# 👤 PERSONA 5 — LA DEFENSA
-**Sección §07 Defensa** · ~80s
-
-## Qué hacer
-Dar la versión OpenAI/Microsoft con honestidad. Es importante para que el debate final tenga sentido.
+# RAÚL LEÓN ZAPATERO — LA DEFENSA
+**Sección 07 Defensa** 
 
 ## Guion
 
@@ -171,17 +140,12 @@ Dar la versión OpenAI/Microsoft con honestidad. Es importante para que el debat
 - **Authors Guild v. Google (2015):** precedente clave que cita la defensa.
 - **News Corp deal:** $250M, mayo 2024.
 - **Copilot Copyright Commitment:** anunciado sept 2023.
-
-## Si te preguntan
 - *¿Por qué firman licencias si dicen que no las necesitan?* → Para evitar pleitos futuros y conseguir datos frescos. Los modelos necesitan info actualizada que el dataset original no tiene.
 
 ---
 
-# 👤 PERSONA 6 — CONFLICTOS ÉTICOS + IEEE/ACM
-**Sección §08 Ética** · ~90s — **PARTE MÁS IMPORTANTE PARA LA NOTA**
-
-## Qué hacer
-Identificar las 4 fracturas éticas y conectarlas con el **código ético profesional**, que es el eje del ejercicio guiado.
+# EGOITZ AGUIRREGOITIA LÓPEZ — CONFLICTOS ÉTICOS + IEEE/ACM
+**Sección 08 Ética**
 
 ## Guion
 
@@ -197,35 +161,30 @@ Identificar las 4 fracturas éticas y conectarlas con el **código ético profes
 >
 > **Y aquí viene lo que nos toca como ingenieros.** Mirad las tres tarjetas inferiores —resumen el conflicto entre técnica, ley y ética:
 >
-> **Primera tarjeta — IEEE / ACM.** El código profesional que firmamos al ejercer establece ocho áreas: público, cliente, producto, profesión, juicio ético... El caso OpenAI choca de frente con todas. Actuar en interés del público y no del producto. Respetar la propiedad de terceros. Proteger la integridad de la profesión.
+> **IEEE / ACM.** El código profesional que firmamos al ejercer establece ocho áreas: público, cliente, producto, profesión, juicio ético... El caso OpenAI choca de frente con todas. Actuar en interés del público y no del producto. Respetar la propiedad de terceros. Proteger la integridad de la profesión.
 >
-> **Segunda tarjeta — el AI Act europeo de 2024, artículo 53.** Ya obliga a documentar y publicar los datos de entrenamiento de cualquier modelo de propósito general. Es la primera ley del mundo que pone esta exigencia. Estados Unidos aún no tiene equivalente federal.
+> **AI Act europeo de 2024, artículo 53.** Ya obliga a documentar y publicar los datos de entrenamiento de cualquier modelo de propósito general. Es la primera ley del mundo que pone esta exigencia. Estados Unidos aún no tiene equivalente federal.
 >
-> **Tercera tarjeta — la pregunta abierta:** *¿cómo se legisla el aprendizaje?* Si el modelo «lee», ¿debe pagar como un lector? Si «transforma», ¿hasta qué punto? El derecho aún no tiene respuesta cerrada — y eso es exactamente lo que va a decidir este juicio."
+> **La pregunta abierta:** *¿cómo se legisla el aprendizaje?* Si el modelo «lee», ¿debe pagar como un lector? Si «transforma», ¿hasta qué punto? El derecho aún no tiene respuesta cerrada — y eso es exactamente lo que va a decidir este juicio."
 
 ## Datos clave
 - **IEEE/ACM Code of Ethics:** 8 principios (público, cliente, producto, juicio, gestión, profesión, colegas, uno mismo).
 - **AI Act UE:** entró en vigor agosto 2024. Art. 53 = transparencia datos.
 - **OpenAI revenue 2024:** ~$3.7B (proyectado).
 - Comparar con **Spotify/YouTube ContentID:** sistema que detecta uso y reparte royalties. **Texto no tiene equivalente** — vacío estructural.
-
-## Si te preguntan
 - *¿Existe alternativa técnica?* → Sí: dataset opt-in (Common Pile, Public Domain Library), licencias colectivas tipo SGAE, watermarking de obras.
 - *¿Y la responsabilidad del ingeniero individual?* → Si firmas el código IEEE/ACM y trabajas en OpenAI, deberías al menos plantear objeción interna.
 
 ---
 
-# 👤 PERSONA 7 — VEREDICTO + DEBATE
-**Sección §09 Cierre** · ~80s + modera 2 min de debate
+# DANIEL SUREDA RODRÍGUEZ — VEREDICTO + DEBATE
+**Sección 09 Cierre**
 
-## Qué hacer
-Cerrar con posición del grupo y abrir debate a la clase.
-
-## Guion (cierre)
+## Guion
 
 > "Hemos visto cómo se entrena un modelo, hemos visto a los demandantes, la cronología, la defensa y las cuatro fracturas éticas conectadas con nuestro código profesional.
 >
-> ¿Cuál es la posición del Grupo 6?
+> ¿Cuál es la posición del Grupo?
 >
 > No estamos contra la IA. Estamos contra la IA construida sin **consentimiento, atribución, compensación ni transparencia**. Las cuatro cosas son técnicamente posibles. Solo hace falta voluntad —y ley.
 >
@@ -241,40 +200,16 @@ Cerrar con posición del grupo y abrir debate a la clase.
 >
 > Abrimos debate."
 
-## Modera el debate (2 min)
-- Pregunta directa a alguien al azar para arrancar.
-- Si nadie habla: tira tú la pregunta 4 (el gancho del código GitHub funciona con informáticos).
-- Cierra agradeciendo: "Gracias. Fin del expediente."
+## Debate
+- Preguntar directamente a alguien al azar.
+- Si nadie habla: pregunta.
+- Cierre agradeciendo.
 
 ## Datos clave
 - **Doe v. GitHub Copilot** (2022): demanda colectiva en California por entrenar Copilot con código de licencias open source sin respetar atribución.
-- **Andersen v. Stability AI** (2023): caso paralelo en imágenes (artistas visuales).
+- **Andersen v. Stability AI** (2023): caso paralelo en imágenes.
 - **Have I Been Trained** (haveibeentrained.com): herramienta que permite buscar tu obra en datasets de IA.
-
-## Si el debate decae
-Suelta este dato: *"¿Sabéis que vuestro código de TFG, si está en GitHub público, probablemente ya está entrenando un modelo ahora mismo?"* — siempre engancha.
-
----
-
-# 📋 CHECKLIST FINAL DE GRUPO
-
-## Antes de la sesión
-- [ ] Ensayo completo cronometrado **al menos 1 vez** (todos juntos).
-- [ ] Probar la web en el ordenador del aula (resolución, fuentes, scroll).
-- [ ] Llevar la web en USB **y** subida a GitHub Pages como respaldo.
-- [ ] Subir material a Aula Global el **día antes** (regla 4 del enunciado).
-- [ ] Poner los **7 nombres reales** en s9 de la web (líneas "Integrante 1-7").
-
-## Durante la presentación
-- [ ] **Asistencia obligatoria** de los 7 (regla 6: faltar = 0 individual).
-- [ ] Avanzar con flecha ↓ entre secciones.
-- [ ] Cada persona debe **responder al menos una pregunta** del debate (puntúa "participación personal").
-
-## Criterios evaluación (PDF enunciado)
-1. Calidad documentación → la web cubre esto.
-2. Discurso oral, conocimiento del tema → memorizar este guion.
-3. Casos propuestos → tenemos demandas reales + ChatGPT.
-4. Participación personal → todos hablan + todos responden ≥1 pregunta.
+*"¿Sabéis que vuestro código de TFG, si está en GitHub público, probablemente ya está entrenando un modelo ahora mismo?"* 
 
 ---
 

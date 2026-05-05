@@ -1327,3 +1327,89 @@ button { font-family: inherit; cursor: none; }
   body { cursor: auto; }
   .cursor { display: none; }
 }
+
+/* ============================================================
+   PRINT (PDF export)
+   ============================================================ */
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+
+  html, body {
+    background: var(--black) !important;
+    color: var(--bone) !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    cursor: auto !important;
+  }
+
+  /* Hide chrome / HUD / FX */
+  .grain, .scanlines, .cursor, .hud, .progress, .sound-toggle,
+  .cover__scroll, .timeline-head .hint, .gavel { display: none !important; }
+
+  /* Force visible: undo any GSAP-leftover hidden state */
+  *, *::before, *::after {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Sections: page break per section, no min-height vh */
+  .section {
+    min-height: auto !important;
+    height: auto !important;
+    page-break-after: always;
+    break-after: page;
+    padding: 1.5rem 1.5rem !important;
+    overflow: visible !important;
+  }
+  .section:last-of-type { page-break-after: auto; }
+
+  /* Defense was 100vh grid — flatten */
+  .section--defense { display: block !important; }
+  .defense {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    min-height: auto !important;
+    gap: 1rem;
+  }
+  .defense__divider { display: none !important; }
+  .defense__col { padding: 1rem !important; }
+
+  /* Timeline horizontal → vertical for print */
+  .timeline { display: block !important; }
+  .timeline__line { display: none !important; }
+  .milestone { margin-bottom: 1rem; page-break-inside: avoid; }
+
+  /* Cards: no flip — show front + back stacked */
+  .card { page-break-inside: avoid; }
+  .card__inner { transform: none !important; }
+  .card__face { position: static !important; backface-visibility: visible !important; }
+  .card__face--back { margin-top: .5rem; opacity: 1 !important; }
+
+  /* Pipeline / impact / ethics: avoid splitting items */
+  .pipeline__node, .impact__cell, .ethic, .verdict__sources, .verdict__group,
+  .ieee-block, .quote { page-break-inside: avoid; }
+
+  /* Quote section: tighter */
+  .section--quote { min-height: auto !important; }
+
+  /* Cover: avoid huge empty page */
+  .section--cover { padding: 2rem !important; }
+  .cover__title { font-size: 4rem !important; }
+
+  /* Books cloud: hide for print clarity */
+  .books-cloud { display: none !important; }
+
+  /* Links: show URL after text */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: .7em;
+    color: var(--gold);
+    word-break: break-all;
+  }
+
+  /* Force GSAP-set styles via inline to be overridden — last resort */
+  [style*="opacity"] { opacity: 1 !important; }
+  [style*="visibility"] { visibility: visible !important; }
+}

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Guión — El Juicio a la IA · Grupo 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  @page {
+    size: A4;
+    margin: 22mm 20mm 22mm 22mm;
+    @bottom-center {
+      content: counter(page) " / " counter(pages);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8pt;
+      color: #888;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --paper: #fdfbf6;
+    --gold: #b8860b;
+    --gold-soft: #d6b04a;
+    --blood: #8a0d16;
+    --rule: #c9bfa3;
+  }
+
+  html, body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------- COVER ---------- */
+  .cover {
+    page-break-after: always;
+    padding: 40mm 0 0;
+    text-align: center;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .cover__kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8pt;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18mm;
+  }
+  .cover__title {
+    font-family: 'Playfair Display', 'Times New Roman', serif;
+    font-weight: 900;
+    font-size: 48pt;
+    line-height: 1;
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+    margin-bottom: 6mm;
+  }
+  .cover__sub {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 16pt;
+    color: var(--ink-soft);
+    margin-bottom: 20mm;
+  }
+  .cover__rule {
+    width: 60mm;
+    height: 2px;
+    background: var(--blood);
+    margin: 0 auto 14mm;
+  }
+  .cover__doc {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9pt;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 4mm;
+  }
+  .cover__group {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 14pt;
+    margin-bottom: 12mm;
+  }
+  .cover__roster {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1mm;
+  }
+  .cover__roster ul {
+    list-style: none;
+    columns: 2;
+    column-gap: 14mm;
+    max-width: 130mm;
+    margin: 0 auto;
+    text-align: left;
+    font-family: 'EB Garamond', serif;
+    font-size: 11pt;
+    line-height: 1.7;
+  }
+  .cover__roster li::before {
+    content: '— ';
+    color: var(--gold);
+  }
+  .cover__foot {
+    border-top: 1px solid var(--rule);
+    padding-top: 6mm;
+    margin-top: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8pt;
+    color: var(--ink-soft);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    padding-left: 4mm;
+    padding-right: 4mm;
+  }
+
+  /* ---------- PERSONA SECTIONS ---------- */
+  .persona {
+    page-break-before: always;
+    padding-top: 4mm;
+  }
+
+  .persona__head {
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+    padding: 4mm 0 6mm;
+    margin-bottom: 8mm;
+  }
+  .persona__num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5pt;
+    letter-spacing: .35em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .persona__name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 22pt;
+    line-height: 1.05;
+    letter-spacing: -.01em;
+    margin: 1mm 0 2mm;
+  }
+  .persona__role {
+    font-family: 'EB Garamond', serif;
+    font-style: italic;
+    font-size: 12pt;
+    color: var(--ink-soft);
+  }
+  .persona__meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 7.5pt;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 2mm;
+  }
+
+  /* ---------- BLOCKS ---------- */
+  h2.block-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--blood);
+    margin: 7mm 0 3mm;
+    padding-bottom: 1mm;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  blockquote.guion {
+    border-left: 3px solid var(--gold);
+    padding: 3mm 0 3mm 6mm;
+    margin: 2mm 0 4mm;
+    font-family: 'EB Garamond', serif;
+    font-size: 11.5pt;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  blockquote.guion p { margin-bottom: 2.5mm; }
+  blockquote.guion p:last-child { margin-bottom: 0; }
+  blockquote.guion strong {
+    font-weight: 600;
+    color: var(--blood);
+  }
+  blockquote.guion em { font-style: italic; }
+
+  ul.facts {
+    list-style: none;
+    border: 1px solid var(--rule);
+    background: rgba(184, 134, 11, .04);
+    padding: 4mm 5mm;
+    margin: 2mm 0 5mm;
+  }
+  ul.facts li {
+    font-family: 'EB Garamond', serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+    padding: 1mm 0 1mm 5mm;
+    position: relative;
+  }
+  ul.facts li::before {
+    content: '§';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  ul.facts li + li {
+    border-top: 1px dotted var(--rule);
+  }
+  ul.facts li strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9pt;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  ul.facts li em {
+    color: var(--blood);
+    font-style: italic;
+  }
+
+  /* ---------- SOURCES ---------- */
+  .sources {
+    page-break-before: always;
+  }
+  .sources ol {
+    counter-reset: src;
+    list-style: none;
+    padding-top: 4mm;
+  }
+  .sources ol li {
+    counter-increment: src;
+    padding: 2.5mm 0 2.5mm 12mm;
+    position: relative;
+    font-family: 'EB Garamond', serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    border-bottom: 1px dotted var(--rule);
+  }
+  .sources ol li::before {
+    content: counter(src, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9pt;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  .sources a {
+    color: var(--blood);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--blood);
+    word-break: break-all;
+  }
+
+  /* ---------- ENDMARK ---------- */
+  .endmark {
+    text-align: center;
+    margin: 18mm 0 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8pt;
+    letter-spacing: .35em;
+    color: var(--blood);
+    text-transform: uppercase;
+  }
+  .endmark::before, .endmark::after { content: '— '; }
+  .endmark::after { content: ' —'; }
+</style>
+</head>
+<body>
+
+<!-- ========== COVER ========== -->
+<section class="cover">
+  <div>
+    <div class="cover__kicker">Expediente · Caso 1:23-cv-08292</div>
+    <h1 class="cover__title">El Juicio<br/>a la IA</h1>
+    <p class="cover__sub">Escritores <em>vs.</em> OpenAI — Guión de presentación</p>
+    <div class="cover__rule"></div>
+    <div class="cover__doc">Documento de aula · Curso 2025–2026</div>
+    <div class="cover__group">Grupo 6 — Desarrollo de Software</div>
+  </div>
+
+  <div class="cover__roster">
+    <ul>
+      <li>Esteban García de Marina Metola</li>
+      <li>Diego Ancona Fernández de Alarcón</li>
+      <li>Pablo Pérez Casado</li>
+      <li>Fabián Alejandro Navarro Fonte</li>
+      <li>Raúl León Zapatero</li>
+      <li>Egoitz Aguirregoitia López</li>
+      <li>Daniel Sureda Rodríguez</li>
+    </ul>
+  </div>
+
+  <div class="cover__foot">
+    <span>Tema · Demandas escritores vs OpenAI</span>
+    <span>~10 min + debate</span>
+  </div>
+</section>
+
+<!-- ========== P1 ========== -->
+<section class="persona">
+  <div class="persona__head">
+    <div class="persona__num">P1 · Apertura</div>
+    <h1 class="persona__name">Esteban García de Marina Metola</h1>
+    <div class="persona__role">Apertura · Fiscal</div>
+    <div class="persona__meta">Sección 01 · Portada</div>
+  </div>
+
+  <h2 class="block-title">Guion</h2>
+  <blockquote class="guion">
+    <p>«Buenos días. Imaginad que escribís un libro durante cinco años. Lo publicáis. Sin pediros permiso, una empresa lo coge, lo mete en una máquina, y ahora esa máquina escribe libros parecidos a los vuestros. La vende por suscripción. Vosotros no veis un euro. ¿Es eso robo, o es progreso?</p>
+    <p>Esa es la pregunta que hoy enfrenta a más de cien escritores —entre ellos George R. R. Martin o John Grisham— contra OpenAI y Microsoft en los tribunales de Nueva York.</p>
+    <p>Somos el Grupo 6. Hoy vamos a abrir el expediente de <strong>El Juicio a la IA</strong>.</p>
+    <p>Veréis: cómo aprende un modelo, quiénes demandan, qué dice la defensa, qué problemas éticos plantea, y al final abriremos debate.»</p>
+  </blockquote>
+
+  <h2 class="block-title">Datos clave</h2>
+  <ul class="facts">
+    <li>ChatGPT lanzado <strong>noviembre 2022</strong>.</li>
+    <li>Primera demanda: <strong>julio 2023</strong> (Sarah Silverman).</li>
+    <li>OpenAI valorada en >$150B en 2024.</li>
+    <li>Caso clave: <strong>Authors Guild v. OpenAI</strong> (sept. 2023, 17 autores).</li>
+    <li><em>¿Por qué este tema?</em> — Toca al ingeniero de software: nosotros decidimos qué datos entrenan los modelos.</li>
+  </ul>
+</section>
+
+<!-- ========== P2 ========== -->
+<section class="persona">
+  <div class="persona__head">
+    <div class="persona__num">P2 · Perito Técnico</div>
+    <h1 class="persona__name">Diego Ancona Fernández de Alarcón</h1>
+    <div class="persona__role">Perito técnico</div>
+    <div class="persona__meta">Sección 02 Contexto · Sección 03 Cifras</div>
+  </div>
+
+  <h2 class="block-title">Guion</h2>
+  <blockquote class="guion">
+    <p>«Para entender el conflicto hay que entender el proceso. Un modelo de lenguaje tipo GPT no nace sabiendo nada. <strong>Aprende leyéndolo todo</strong>.</p>
+    <p>El pipeline tiene cuatro fases: <strong>uno</strong>, recolección de datos: libros, webs, código. <strong>Dos</strong>, tokenización: el texto se trocea en miles de millones de piezas mínimas llamadas tokens. <strong>Tres</strong>, ajuste de pesos: 175 mil millones de parámetros se afinan para predecir la siguiente palabra. <strong>Cuatro</strong>, modelo final: el producto que vendemos.</p>
+    <p>¿Dónde está el problema? En la fase uno. OpenAI usó datasets como <strong>Books3</strong>: 191.000 libros descargados de un tracker pirata. Material protegido por copyright. <strong>Sin licencia. Sin permiso. Sin pago.</strong></p>
+    <p>Y aquí van las cifras del expediente: <strong>191.000 libros</strong> ingeridos. <strong>17 autores</strong> demandantes iniciales —hoy son cientos. Y <strong>cero dólares</strong> pagados en licencias hasta que los demandaron.</p>
+    <p>Lo más grave: el New York Times ha demostrado en su demanda que <strong>GPT-4 puede regurgitar párrafos casi literales</strong> de sus artículos. Eso ya no es 'aprender': es copiar.»</p>
+  </blockquote>
+
+  <h2 class="block-title">Datos clave</h2>
+  <ul class="facts">
+    <li><strong>Books3</strong> = dataset de 191k libros pirateados de Bibliotik.</li>
+    <li><strong>GPT-3</strong>: 175 mil millones de parámetros.</li>
+    <li><strong>NYT demanda</strong>: aportó 100+ ejemplos de regurgitación textual.</li>
+    <li><strong>Common Crawl + Wikipedia + Books3</strong> = base del entrenamiento.</li>
+    <li><em>¿Qué es un token?</em> — Pieza mínima de texto, ~4 caracteres o media palabra.</li>
+    <li><em>¿Cómo saben qué hay en el dataset?</em> — OpenAI dejó de publicarlo. Se sabe por filtraciones y por la propia regurgitación del modelo.</li>
+  </ul>
+</section>
+
+<!-- ========== P3 ========== -->
+<section class="persona">
+  <div class="persona__head">
+    <div class="persona__num">P3 · Demandantes y cita</div>
+    <h1 class="persona__name">Pablo Pérez Casado</h1>
+    <div class="persona__role">Los demandantes · lectura de la cita</div>
+    <div class="persona__meta">Sección 04 Demandantes · Sección 06 Cita</div>
+  </div>
+
+  <h2 class="block-title">Guion · Sección 04</h2>
+  <blockquote class="guion">
+    <p>«Detrás del caso hay nombres reconocibles. En <strong>julio de 2023</strong>, Sarah Silverman —la cómica— junto a Christopher Golden y Richard Kadrey, fueron los primeros en demandar.</p>
+    <p>En <strong>septiembre de 2023</strong>, la Authors Guild presentó la demanda colectiva más importante: <strong>17 autores</strong>, entre ellos George R. R. Martin, John Grisham, Jodi Picoult, David Baldacci, Jonathan Franzen y Michael Connelly.</p>
+    <p>En <strong>diciembre de 2023</strong>, el New York Times se sumó. Primera gran demanda de un medio de comunicación.</p>
+    <p>En 2024, se sumaron Daily News, Mother Jones y autores europeos.</p>
+    <p>El argumento es uno y compartido: nuestras obras se usaron sin permiso, sin atribución y sin pago, para construir un producto que ahora compite directamente contra nosotros.»</p>
+  </blockquote>
+
+  <h2 class="block-title">Transición a Sección 06</h2>
+  <blockquote class="guion">
+    <p>«Permitidme leer una frase que resume el sentimiento de los demandantes.»</p>
+  </blockquote>
+
+  <h2 class="block-title">Lectura · Sección 06</h2>
+  <blockquote class="guion">
+    <p><em>«Robaron el trabajo de mi vida... para construir una máquina... que vendrá a reemplazarme.»</em></p>
+    <p>«Authors Guild contra OpenAI. Septiembre de 2023.»</p>
+  </blockquote>
+
+  <h2 class="block-title">Datos clave</h2>
+  <ul class="facts">
+    <li>Sarah Silverman: demanda en <strong>Distrito Norte de California</strong>, 7 julio 2023.</li>
+    <li>Authors Guild: 17 autores, demanda en <strong>SDNY</strong> (Southern District NY).</li>
+    <li>NYT: dic. 2023, pide miles de millones en daños.</li>
+    <li><em>¿Cuánto pueden ganar?</em> — Estatuto USA permite hasta <strong>$150.000 por obra infringida</strong>. Multiplicado por miles de obras = miles de millones.</li>
+  </ul>
+</section>
+
+<!-- ========== P4 ========== -->
+<section class="persona">
+  <div class="persona__head">
+    <div class="persona__num">P4 · Cronología</div>
+    <h1 class="persona__name">Fabián Alejandro Navarro Fonte</h1>
+    <div class="persona__role">Timeline + estado 2025</div>
+    <div class="persona__meta">Sección 05 Cronología</div>
+  </div>
+
+  <h2 class="block-title">Guion</h2>
+  <blockquote class="guion">
+    <p>«Repasemos dos años de litigio:</p>
+    <p><strong>Julio 2023</strong>: Silverman abre fuego.</p>
+    <p><strong>Septiembre 2023</strong>: Authors Guild se suma con 17 autores. Es el momento bisagra.</p>
+    <p><strong>Diciembre 2023</strong>: NYT entra al juicio con un caso técnicamente demoledor: pruebas de que GPT regurgita su contenido.</p>
+    <p><strong>2024</strong>: se multiplican demandas. Daily News, Center for Investigative Reporting, autores europeos.</p>
+    <p><strong>Mayo 2024</strong>: OpenAI cambia de estrategia. Empieza a <strong>firmar licencias</strong>: $250 millones con News Corp. Acuerdos con AP, Axel Springer, Financial Times, Vox, The Atlantic e incluso Reddit. Si no había problema, ¿para qué pagar ahora?</p>
+    <p><strong>Abril 2025</strong> —dato clave del enunciado—: el tribunal de Nueva York <strong>consolida</strong> todas las demandas en un solo procedimiento multidistrito. Juez Sidney Stein. Empieza la fase de <strong>discovery</strong>.</p>
+    <p><strong>2026 — hoy</strong>: veredicto pendiente. Lo que decida este tribunal <strong>sentará jurisprudencia mundial</strong> sobre fair use y entrenamiento de IA.»</p>
+  </blockquote>
+
+  <h2 class="block-title">Datos clave</h2>
+  <ul class="facts">
+    <li><strong>MDL</strong> = Multi-District Litigation (consolidación de casos).</li>
+    <li><strong>SDNY</strong> = Southern District of NY.</li>
+    <li><strong>News Corp deal</strong>: hasta $250M, mayo 2024.</li>
+    <li><strong>Discovery</strong>: fase donde OpenAI debe entregar info interna sobre datasets.</li>
+    <li><em>¿Cuándo se decide?</em> — Probablemente 2026–2027. Apelaciones pueden estirarlo años.</li>
+  </ul>
+</section>
+
+<!-- ========== P5 ========== -->
+<section class="persona">
+  <div class="persona__head">
+    <div class="persona__num">P5 · Defensa</div>
+    <h1 class="persona__name">Raúl León Zapatero</h1>
+    <div class="persona__role">La defensa</div>
+    <div class="persona__meta">Sección 07 Defensa</div>
+  </div>
+
+  <h2 class="block-title">Guion</h2>
+  <blockquote class="guion">
+    <p>«Para que haya juicio justo, escuchemos a la defensa.</p>
+    <p>OpenAI y Microsoft sostienen tres líneas de defensa.</p>
+    <p><strong>Primera: fair use.</strong> En Estados Unidos existe esta doctrina que permite usar obra protegida sin permiso si el uso es 'transformativo'. Argumentan que el modelo no copia: aprende patrones, igual que un humano que lee un libro.</p>
+    <p><strong>Segunda: precedente Google Books, 2015.</strong> Authors Guild ya demandó a Google por escanear millones de libros. Google ganó. El tribunal dijo: escanear para crear un buscador es uso transformativo. OpenAI dice: es lo mismo.</p>
+    <p><strong>Tercera: legitimación a posteriori.</strong> Han firmado licencias millonarias —$250M con News Corp, acuerdos con AP, Axel Springer, FT, Reddit. Microsoft ofrece el <strong>Copilot Copyright Commitment</strong>: si demandan a un cliente empresarial por usar Copilot, Microsoft asume la defensa.</p>
+    <p>El argumento de fondo es moral: 'sin entrenamiento masivo no hay IA. Frenar esto es frenar el progreso'.</p>
+    <p>¿Convence? Esa es la pregunta que tendrá que responder el juez.»</p>
+  </blockquote>
+
+  <h2 class="block-title">Datos clave</h2>
+  <ul class="facts">
+    <li><strong>Fair use</strong>: doctrina USA, 4 factores (propósito, naturaleza, cantidad, efecto en mercado).</li>
+    <li><strong>Authors Guild v. Google (2015)</strong>: precedente clave que cita la defensa.</li>
+    <li><strong>News Corp deal</strong>: $250M, mayo 2024.</li>
+    <li><strong>Copilot Copyright Commitment</strong>: anunciado sept. 2023.</li>
+    <li><em>¿Por qué firman licencias si dicen que no las necesitan?</em> — Para evitar pleitos futuros y conseguir datos frescos.</li>
+  </ul>
+</section>
+
+<!-- ========== P6 ========== -->
+<section class="persona">
+  <div class="persona__head">
+    <div class="persona__num">P6 · Conflictos éticos</div>
+    <h1 class="persona__name">Egoitz Aguirregoitia López</h1>
+    <div class="persona__role">Conflictos éticos · IEEE / ACM</div>
+    <div class="persona__meta">Sección 08 Ética</div>
+  </div>
+
+  <h2 class="block-title">Guion</h2>
+  <blockquote class="guion">
+    <p>«Más allá del juicio legal, hay un juicio ético. Identificamos cuatro fracturas:</p>
+    <p><strong>Una. Consentimiento.</strong> Ningún autor dijo 'sí'. La presunción de OpenAI fue: 'todo lo público es entrenable'. Eso rompe el contrato social del copyright.</p>
+    <p><strong>Dos. Atribución.</strong> El modelo borra al autor. La voz de Hemingway sobrevive disuelta entre 175 mil millones de pesos. Sin firma, sin enlace, sin memoria.</p>
+    <p><strong>Tres. Compensación.</strong> OpenAI facturó <strong>3.700 millones de dólares en 2024</strong>. Los escritores recibieron cero. El valor fluye a la plataforma, no al creador.</p>
+    <p><strong>Cuatro. Transparencia.</strong> OpenAI ha dejado de publicar la composición de sus datasets. Sin auditoría, no hay rendición de cuentas.</p>
+    <p>Y aquí viene lo que nos toca como ingenieros. Mirad las tres tarjetas inferiores —resumen el conflicto entre técnica, ley y ética:</p>
+    <p><strong>IEEE / ACM.</strong> El código profesional que firmamos al ejercer establece ocho áreas: público, cliente, producto, profesión, juicio ético... El caso OpenAI choca de frente con todas. Actuar en interés del público y no del producto. Respetar la propiedad de terceros. Proteger la integridad de la profesión.</p>
+    <p><strong>AI Act europeo de 2024, artículo 53.</strong> Ya obliga a documentar y publicar los datos de entrenamiento de cualquier modelo de propósito general. Es la primera ley del mundo que pone esta exigencia. Estados Unidos aún no tiene equivalente federal.</p>
+    <p><strong>La pregunta abierta:</strong> <em>¿cómo se legisla el aprendizaje?</em> Si el modelo «lee», ¿debe pagar como un lector? Si «transforma», ¿hasta qué punto? El derecho aún no tiene respuesta cerrada — y eso es lo que va a decidir este juicio.»</p>
+  </blockquote>
+
+  <h2 class="block-title">Datos clave</h2>
+  <ul class="facts">
+    <li><strong>IEEE/ACM Code of Ethics</strong>: 8 principios (público, cliente, producto, juicio, gestión, profesión, colegas, uno mismo).</li>
+    <li><strong>AI Act UE</strong>: en vigor agosto 2024. Art. 53 = transparencia datos.</li>
+    <li><strong>OpenAI revenue 2024</strong>: ~$3,7B (proyectado).</li>
+    <li>Comparar con <strong>Spotify/YouTube ContentID</strong>: detecta uso y reparte royalties. Texto no tiene equivalente — vacío estructural.</li>
+    <li><em>¿Existe alternativa técnica?</em> — Sí: dataset opt-in (Common Pile, Public Domain Library), licencias colectivas tipo SGAE, watermarking.</li>
+    <li><em>¿Y la responsabilidad del ingeniero individual?</em> — Si firmas el código IEEE/ACM y trabajas en OpenAI, deberías al menos plantear objeción interna.</li>
+  </ul>
+</section>
+
+<!-- ========== P7 ========== -->
+<section class="persona">
+  <div class="persona__head">
+    <div class="persona__num">P7 · Veredicto y debate</div>
+    <h1 class="persona__name">Daniel Sureda Rodríguez</h1>
+    <div class="persona__role">Veredicto · debate</div>
+    <div class="persona__meta">Sección 09 Cierre</div>
+  </div>
+
+  <h2 class="block-title">Guion · Cierre</h2>
+  <blockquote class="guion">
+    <p>«Hemos visto cómo se entrena un modelo, hemos visto a los demandantes, la cronología, la defensa y las cuatro fracturas éticas conectadas con nuestro código profesional.</p>
+    <p>¿Cuál es la posición del Grupo?</p>
+    <p>No estamos contra la IA. Estamos contra la IA construida sin <strong>consentimiento, atribución, compensación ni transparencia</strong>. Las cuatro cosas son técnicamente posibles. Solo hace falta voluntad —y ley.</p>
+    <p>Y antes de cerrar, dejamos cuatro preguntas para debatir:</p>
+    <p><strong>Una.</strong> ¿Puede una máquina 'leer' en sentido legal sin pagar por leer?</p>
+    <p><strong>Dos.</strong> ¿Quién es el autor cuando GPT escribe 'al estilo de Borges'?</p>
+    <p><strong>Tres.</strong> ¿Necesitamos una nueva ley de copyright para la era de los modelos?</p>
+    <p><strong>Y la que más nos toca:</strong> ¿Aceptaríais que <strong>vuestro código de GitHub</strong> entrene Copilot sin permiso? Porque eso —caso <em>Doe v. GitHub</em>, 2022— ya está pasando.</p>
+    <p>Abrimos debate.»</p>
+  </blockquote>
+
+  <h2 class="block-title">Debate</h2>
+  <ul class="facts">
+    <li>Pregunta directa a alguien al azar para arrancar.</li>
+    <li>Si nadie habla: lanza la cuarta pregunta (gancho del código GitHub).</li>
+    <li>Cierra agradeciendo: «Gracias. Fin del expediente.»</li>
+  </ul>
+
+  <h2 class="block-title">Datos clave</h2>
+  <ul class="facts">
+    <li><strong>Doe v. GitHub Copilot</strong> (2022): demanda colectiva en California por entrenar Copilot con código de licencias open source sin atribución.</li>
+    <li><strong>Andersen v. Stability AI</strong> (2023): caso paralelo en imágenes.</li>
+    <li><strong>Have I Been Trained</strong> (haveibeentrained.com): herramienta para buscar tu obra en datasets de IA.</li>
+    <li><em>Si el debate decae</em>: «¿Sabéis que vuestro código de TFG, si está en GitHub público, probablemente ya está entrenando un modelo ahora mismo?»</li>
+  </ul>
+</section>
+
+<!-- ========== SOURCES ========== -->
+<section class="sources">
+  <div class="persona__head">
+    <div class="persona__num">Anexo · Fuentes</div>
+    <h1 class="persona__name">Fuentes consultadas</h1>
+    <div class="persona__role">Bibliografía y casos paralelos</div>
+  </div>
+
+  <ol>
+    <li><a href="https://www.reuters.com/technology/more-writers-sue-openai-copyright-infringement-over-ai-training-2023-09-11/">Reuters · Authors Guild demanda · Sept. 2023</a> — link del enunciado.</li>
+    <li><a href="https://www.theguardian.com/books/2025/apr/04/us-authors-copyright-lawsuits-against-openai-and-microsoft-combined-in-new-york-with-newspaper-actions">The Guardian · Consolidación NY · Abr. 2025</a> — link del enunciado.</li>
+    <li>NYT v. OpenAI · Diciembre 2023.</li>
+    <li>IEEE/ACM Software Engineering Code of Ethics.</li>
+    <li>AI Act UE · Art. 53.</li>
+    <li>Andersen v. Stability AI · Doe v. GitHub Copilot — casos paralelos.</li>
+  </ol>
+
+  <p class="endmark">Fin del expediente</p>
+</section>
+
+</body>
+</html>
