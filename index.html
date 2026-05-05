@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>El Juicio a la IA — Escritores vs OpenAI · Grupo 6</title>
+<meta name="description" content="Expediente universitario sobre las demandas de escritores contra OpenAI por entrenamiento de modelos con obras protegidas." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ NAV / HUD ============ -->
+<div class="grain" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<div class="cursor" id="cursor" aria-hidden="true">
+  <svg viewBox="0 0 60 60" width="60" height="60">
+    <circle cx="25" cy="25" r="18" fill="none" stroke="currentColor" stroke-width="2"/>
+    <line x1="38" y1="38" x2="52" y2="52" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="25" cy="25" r="2" fill="currentColor"/>
+  </svg>
+</div>
+
+<aside class="progress" aria-hidden="true">
+  <div class="progress__track"><div class="progress__bar" id="progressBar"></div></div>
+  <ol class="progress__dots" id="progressDots"></ol>
+</aside>
+
+<button class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="Activar sonido">
+  <span class="sound-toggle__icon" aria-hidden="true">♪</span>
+  <span class="sound-toggle__label">SONIDO</span>
+</button>
+
+<header class="hud">
+  <div class="hud__left">EXP. #2026 · GRUPO 6</div>
+  <div class="hud__center">EL JUICIO A LA IA</div>
+  <div class="hud__right" id="hudSection">01 / 09</div>
+</header>
+
+<main id="main">
+
+<!-- ============ 1 · PORTADA ============ -->
+<section class="section section--cover" id="s1" data-title="Portada">
+  <div class="books-cloud" id="booksCloud" aria-hidden="true"></div>
+
+  <div class="cover">
+    <div class="cover__meta">
+      <span class="kicker">EXPEDIENTE JUDICIAL · ABRIL 2026</span>
+      <span class="kicker kicker--right">CASO 1:23-cv-08292 · PRESENTA P1</span>
+    </div>
+
+    <h1 class="cover__title" id="coverTitle">El Juicio a la IA</h1>
+
+    <p class="cover__sub">
+      <span class="cover__sub-line">Escritores <em>vs.</em> OpenAI</span>
+      <span class="cover__sub-line">Cuando los libros entrenan máquinas</span>
+    </p>
+
+    <div class="cover__byline">
+      <span>Grupo 6 · Desarrollo de Software</span>
+      <span>Universidad · Curso 2025–2026</span>
+    </div>
+
+    <div class="stamp" id="coverStamp" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="4"/>
+        <circle cx="100" cy="100" r="78" fill="none" stroke="currentColor" stroke-width="1"/>
+        <text x="100" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="14" font-weight="700" fill="currentColor">EXPEDIENTE</text>
+        <text x="100" y="115" text-anchor="middle" font-family="Playfair Display" font-size="34" font-weight="900" fill="currentColor">#2026</text>
+        <text x="100" y="140" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="currentColor">CONFIDENCIAL</text>
+      </svg>
+    </div>
+
+    <div class="cover__scroll">
+      <span>scroll</span>
+      <span class="cover__arrow">↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · CONTEXTO ============ -->
+<section class="section section--context" id="s2" data-title="Contexto">
+  <div class="section__head">
+    <span class="kicker">§ 02 · Contexto técnico · Presenta P2</span>
+    <h2 class="title-xl" data-split>¿Cómo aprende una IA?</h2>
+    <p class="lede">Para entender el conflicto, primero hay que entender el proceso. Cada modelo de lenguaje empieza con un acto sencillo y devastador: <em>leerlo todo</em>.</p>
+  </div>
+
+  <div class="pipeline" id="pipeline">
+    <div class="pipeline__node" data-node="1">
+      <div class="pipeline__icon">
+        <svg viewBox="0 0 80 80"><rect x="14" y="10" width="52" height="60" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="14" y1="22" x2="66" y2="22" stroke="currentColor" stroke-width="2"/><line x1="22" y1="34" x2="58" y2="34" stroke="currentColor" stroke-width="1"/><line x1="22" y1="42" x2="58" y2="42" stroke="currentColor" stroke-width="1"/><line x1="22" y1="50" x2="50" y2="50" stroke="currentColor" stroke-width="1"/></svg>
+      </div>
+      <h3>Libros</h3>
+      <p>191k títulos en el dataset Books3. Ficción, ensayo, poesía. Material protegido por copyright.</p>
+    </div>
+
+    <div class="pipeline__arrow"><span></span><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+
+    <div class="pipeline__node" data-node="2">
+      <div class="pipeline__icon">
+        <svg viewBox="0 0 80 80"><circle cx="20" cy="40" r="6" fill="currentColor"/><circle cx="40" cy="20" r="6" fill="currentColor"/><circle cx="40" cy="60" r="6" fill="currentColor"/><circle cx="60" cy="40" r="6" fill="currentColor"/><line x1="20" y1="40" x2="40" y2="20" stroke="currentColor" stroke-width="1"/><line x1="20" y1="40" x2="40" y2="60" stroke="currentColor" stroke-width="1"/><line x1="40" y1="20" x2="60" y2="40" stroke="currentColor" stroke-width="1"/><line x1="40" y1="60" x2="60" y2="40" stroke="currentColor" stroke-width="1"/></svg>
+      </div>
+      <h3>Tokenización</h3>
+      <p>El texto se fragmenta en miles de millones de <code>tokens</code>: piezas mínimas de significado.</p>
+    </div>
+
+    <div class="pipeline__arrow"><span></span><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+
+    <div class="pipeline__node" data-node="3">
+      <div class="pipeline__icon">
+        <svg viewBox="0 0 80 80"><rect x="10" y="20" width="12" height="40" fill="currentColor"/><rect x="28" y="10" width="12" height="60" fill="currentColor"/><rect x="46" y="30" width="12" height="30" fill="currentColor"/><rect x="64" y="18" width="6" height="42" fill="currentColor"/></svg>
+      </div>
+      <h3>Pesos</h3>
+      <p>175 mil millones de parámetros ajustados. La obra ya no es libro: es estadística.</p>
+    </div>
+
+    <div class="pipeline__arrow"><span></span><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+
+    <div class="pipeline__node" data-node="4">
+      <div class="pipeline__icon">
+        <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="26" fill="none" stroke="currentColor" stroke-width="2"/><text x="40" y="48" text-anchor="middle" font-family="JetBrains Mono" font-size="18" font-weight="700" fill="currentColor">GPT</text></svg>
+      </div>
+      <h3>Modelo</h3>
+      <p>El producto final genera prosa, novelas, guiones. Vendido por suscripción. Sin créditos al autor.</p>
+    </div>
+  </div>
+
+  <p class="footnote">El acto de aprender se vuelve, legalmente, un acto de copiar.</p>
+</section>
+
+<!-- ============ 3 · CONTADOR IMPACTO ============ -->
+<section class="section section--impact" id="s3" data-title="Impacto">
+  <div class="impact__head">
+    <span class="kicker">§ 03 · Cifras del expediente · Presenta P2</span>
+    <h2 class="title-xl" data-split>La escala del problema</h2>
+  </div>
+
+  <div class="impact__grid">
+    <div class="impact__cell">
+      <span class="impact__num" data-count="191000" data-suffix="">0</span>
+      <span class="impact__label">libros en el dataset Books3</span>
+      <span class="impact__src">— The Atlantic, 2023</span>
+    </div>
+    <div class="impact__cell impact__cell--accent">
+      <span class="impact__num" data-count="17" data-suffix="">0</span>
+      <span class="impact__label">autores demandantes iniciales</span>
+      <span class="impact__src">— Authors Guild v. OpenAI</span>
+    </div>
+    <div class="impact__cell">
+      <span class="impact__num impact__num--zero" data-count="0" data-prefix="$">$0</span>
+      <span class="impact__label">dólares pagados en licencias</span>
+      <span class="impact__src">— Querella colectiva, NY</span>
+    </div>
+  </div>
+
+  <p class="impact__foot">Tres cifras. Una pregunta: ¿quién paga la cuenta del aprendizaje?</p>
+</section>
+
+<!-- ============ 4 · DEMANDANTES ============ -->
+<section class="section section--plaintiffs" id="s4" data-title="Demandantes">
+  <div class="section__head">
+    <span class="kicker">§ 04 · Los demandantes · Presenta P3</span>
+    <h2 class="title-xl" data-split>Voces contra la máquina</h2>
+    <p class="lede">Pasa el cursor sobre cada tarjeta para leer su acusación.</p>
+  </div>
+
+  <div class="cards" id="cardsGrid">
+    <article class="card" data-flip>
+      <div class="card__inner">
+        <div class="card__face card__face--front">
+          <div class="card__photo" style="background-image:url('https://picsum.photos/seed/silverman/400/500');"></div>
+          <div class="card__name">Sarah Silverman</div>
+          <div class="card__work">«The Bedwetter»</div>
+        </div>
+        <div class="card__face card__face--back">
+          <p>«Mi memoria fue ingerida sin permiso para fabricar un loro estadístico que ahora compite conmigo.»</p>
+          <span class="card__date">Jul. 2023</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-flip>
+      <div class="card__inner">
+        <div class="card__face card__face--front">
+          <div class="card__photo" style="background-image:url('https://picsum.photos/seed/grrm/400/500');"></div>
+          <div class="card__name">George R. R. Martin</div>
+          <div class="card__work">«A Game of Thrones»</div>
+        </div>
+        <div class="card__face card__face--back">
+          <p>«Construyeron su negocio robando trabajos protegidos por copyright. Lo llaman entrenamiento; nosotros, plagio sistemático.»</p>
+          <span class="card__date">Sep. 2023</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-flip>
+      <div class="card__inner">
+        <div class="card__face card__face--front">
+          <div class="card__photo" style="background-image:url('https://picsum.photos/seed/grisham/400/500');"></div>
+          <div class="card__name">John Grisham</div>
+          <div class="card__work">«The Firm»</div>
+        </div>
+        <div class="card__face card__face--back">
+          <p>«No es innovación. Es apropiación industrial del trabajo creativo de toda una generación.»</p>
+          <span class="card__date">Sep. 2023</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-flip>
+      <div class="card__inner">
+        <div class="card__face card__face--front">
+          <div class="card__photo" style="background-image:url('https://picsum.photos/seed/picoult/400/500');"></div>
+          <div class="card__name">Jodi Picoult</div>
+          <div class="card__work">«My Sister's Keeper»</div>
+        </div>
+        <div class="card__face card__face--back">
+          <p>«Se llevaron veinte años de mi vida sin pedir permiso ni ofrecer un dólar.»</p>
+          <span class="card__date">Sep. 2023</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-flip>
+      <div class="card__inner">
+        <div class="card__face card__face--front">
+          <div class="card__photo" style="background-image:url('https://picsum.photos/seed/authorsguild/400/500');"></div>
+          <div class="card__name">Authors Guild</div>
+          <div class="card__work">Demanda colectiva</div>
+        </div>
+        <div class="card__face card__face--back">
+          <p>«Estos modelos parasitan nuestra profesión. Sin escritores, no hay GPT que valga.»</p>
+          <span class="card__date">Sep. 2023</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card" data-flip>
+      <div class="card__inner">
+        <div class="card__face card__face--front">
+          <div class="card__photo" style="background-image:url('https://picsum.photos/seed/nyt/400/500');"></div>
+          <div class="card__name">The New York Times</div>
+          <div class="card__work">Archivo periodístico</div>
+        </div>
+        <div class="card__face card__face--back">
+          <p>«ChatGPT regurgita párrafos completos de nuestros artículos. Eso no es uso justo: es competencia desleal.»</p>
+          <span class="card__date">Dic. 2023</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 5 · TIMELINE ============ -->
+<section class="section section--timeline" id="s5" data-title="Cronología">
+  <div class="timeline-wrap" id="timelineWrap">
+    <div class="timeline-head">
+      <span class="kicker">§ 05 · Cronología · Presenta P4</span>
+      <h2 class="title-xl">Dos años de litigio</h2>
+      <p class="hint">↓ Sigue desplazándote para avanzar la línea →</p>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="timeline__line"></div>
+
+      <article class="milestone">
+        <span class="milestone__date">Jul · 2023</span>
+        <div class="milestone__dot"></div>
+        <h3>Silverman demanda</h3>
+        <p>Sarah Silverman, junto a Christopher Golden y Richard Kadrey, presenta querella en el Distrito Norte de California por uso no autorizado de sus libros.</p>
+      </article>
+
+      <article class="milestone">
+        <span class="milestone__date">Sept · 2023</span>
+        <div class="milestone__dot"></div>
+        <h3>Authors Guild se suma</h3>
+        <p>17 autores —Grisham, Martin, Picoult, Roth— firman la demanda colectiva más relevante del sector editorial.</p>
+      </article>
+
+      <article class="milestone">
+        <span class="milestone__date">Dic · 2023</span>
+        <div class="milestone__dot"></div>
+        <h3>NYT vs. OpenAI</h3>
+        <p>The New York Times demanda a OpenAI y Microsoft por miles de millones en daños. Aporta pruebas de regurgitación textual.</p>
+      </article>
+
+      <article class="milestone">
+        <span class="milestone__date">2024</span>
+        <div class="milestone__dot"></div>
+        <h3>Olas de litigios</h3>
+        <p>Daily News, Center for Investigative Reporting, Mother Jones y autores europeos se suman al frente legal.</p>
+      </article>
+
+      <article class="milestone">
+        <span class="milestone__date">May · 2024</span>
+        <div class="milestone__dot"></div>
+        <h3>OpenAI firma licencias</h3>
+        <p>Acuerdo con News Corp por hasta <strong>$250M</strong>. También con AP, Axel Springer, FT, Vox, The Atlantic y Reddit. La defensa <em>de facto</em>: legitimar el modelo a posteriori.</p>
+      </article>
+
+      <article class="milestone">
+        <span class="milestone__date">Abr · 2025</span>
+        <div class="milestone__dot"></div>
+        <h3>Consolidación en NY</h3>
+        <p>El tribunal del SDNY consolida las demandas en un proceso multidistrito. Inicia la fase de <em>discovery</em>.</p>
+      </article>
+
+      <article class="milestone">
+        <span class="milestone__date">2026</span>
+        <div class="milestone__dot"></div>
+        <h3>Veredicto pendiente</h3>
+        <p>El juicio sentará jurisprudencia global sobre <em>fair use</em> y entrenamiento de IA. Decisión esperada este año.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · CITA ============ -->
+<section class="section section--quote" id="s6" data-title="Cita">
+  <div class="quote">
+    <span class="quote__open" aria-hidden="true">“</span>
+    <blockquote id="quoteText">
+      <span class="quote__line"><span class="quote__highlight">Robaron</span> el trabajo de mi vida</span>
+      <span class="quote__line">para construir una máquina</span>
+      <span class="quote__line">que vendrá a <span class="quote__highlight">reemplazarme</span>.</span>
+    </blockquote>
+    <span class="quote__close" aria-hidden="true">”</span>
+    <cite>— Authors Guild v. OpenAI · S.D.N.Y. · Sept. 2023 · lee P3</cite>
+  </div>
+</section>
+
+<!-- ============ 7 · DEFENSA ============ -->
+<section class="section section--defense" id="s7" data-title="Defensa">
+  <div class="section__head">
+    <span class="kicker">§ 07 · El choque de relatos · Presenta P5</span>
+  </div>
+  <div class="defense">
+    <div class="defense__col defense__col--left">
+      <span class="defense__tag">ACUSACIÓN</span>
+      <h2 class="defense__title">Robo masivo de propiedad intelectual</h2>
+      <ul class="defense__list">
+        <li>Reproducción no autorizada de obras completas en datasets.</li>
+        <li>Generación de salidas que compiten directamente con los autores.</li>
+        <li>Lucro multimillonario sin licencias ni regalías.</li>
+        <li>Opacidad total sobre fuentes de entrenamiento.</li>
+      </ul>
+    </div>
+
+    <div class="defense__divider" aria-hidden="true">
+      <span class="defense__vs">VS</span>
+    </div>
+
+    <div class="defense__col defense__col--right">
+      <span class="defense__tag defense__tag--blue">DEFENSA</span>
+      <h2 class="defense__title">Fair use y uso transformativo</h2>
+      <ul class="defense__list">
+        <li>El modelo no almacena los libros: <em>aprende patrones</em>.</li>
+        <li>La salida no reproduce, transforma — analógico al lector humano.</li>
+        <li>Beneficio social: investigación, accesibilidad, productividad.</li>
+        <li>Precedente <em>Authors Guild v. Google</em> (2015): escaneo masivo declarado <em>fair use</em>.</li>
+        <li>Acuerdos firmados <em>a posteriori</em>: AP, Axel Springer, FT, News Corp ($250M), Vox, The Atlantic, Reddit.</li>
+        <li>Microsoft ofrece <em>Copilot Copyright Commitment</em>: cubre legalmente a clientes empresariales.</li>
+      </ul>
+      <div class="defense__logos">
+        <span class="logo-glitch" data-text="OpenAI">OpenAI</span>
+        <span class="logo-glitch" data-text="Microsoft">Microsoft</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 · ÉTICA ============ -->
+<section class="section section--ethics" id="s8" data-title="Ética">
+  <div class="section__head">
+    <span class="kicker">§ 08 · Conflictos éticos · Presenta P6</span>
+    <h2 class="title-xl" data-split>Cuatro fracturas morales</h2>
+  </div>
+
+  <div class="ethics" id="ethicsCols">
+    <article class="ethic">
+      <svg class="ethic__icon" viewBox="0 0 100 100">
+        <path d="M 20 50 L 40 70 L 80 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1" class="draw"/>
+        <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="2" pathLength="1" class="draw"/>
+      </svg>
+      <h3>Consentimiento</h3>
+      <p>Ningún autor firmó autorización. La presunción de «todo lo público es entrenable» rompe el contrato social del copyright.</p>
+    </article>
+
+    <article class="ethic">
+      <svg class="ethic__icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="35" r="14" fill="none" stroke="currentColor" stroke-width="3" pathLength="1" class="draw"/>
+        <path d="M 22 80 Q 50 55 78 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1" class="draw"/>
+        <line x1="50" y1="49" x2="50" y2="65" stroke="currentColor" stroke-width="2" pathLength="1" class="draw"/>
+      </svg>
+      <h3>Atribución</h3>
+      <p>El modelo borra la huella del autor. La voz de Hemingway, Atwood o Borges sobrevive disuelta — sin firma, sin enlace, sin memoria.</p>
+    </article>
+
+    <article class="ethic">
+      <svg class="ethic__icon" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="3" pathLength="1" class="draw"/>
+        <text x="50" y="62" text-anchor="middle" font-family="Playfair Display" font-size="40" font-weight="700" fill="currentColor">$</text>
+      </svg>
+      <h3>Compensación</h3>
+      <p>El valor económico fluye hacia plataformas. Los escritores —ya frágiles— quedan fuera del reparto del nuevo oro digital.</p>
+    </article>
+
+    <article class="ethic">
+      <svg class="ethic__icon" viewBox="0 0 100 100">
+        <rect x="20" y="20" width="60" height="60" fill="none" stroke="currentColor" stroke-width="3" pathLength="1" class="draw"/>
+        <line x1="20" y1="40" x2="80" y2="40" stroke="currentColor" stroke-width="2" pathLength="1" class="draw"/>
+        <line x1="40" y1="20" x2="40" y2="80" stroke="currentColor" stroke-width="2" pathLength="1" class="draw"/>
+        <circle cx="60" cy="60" r="8" fill="none" stroke="currentColor" stroke-width="2" pathLength="1" class="draw"/>
+      </svg>
+      <h3>Transparencia</h3>
+      <p>OpenAI ha dejado de publicar la composición de sus datasets. Sin auditoría, no hay rendición de cuentas posible.</p>
+    </article>
+  </div>
+
+  <div class="ethics-foot">
+    <article class="ethics-foot__card">
+      <span class="kicker">§ Código profesional</span>
+      <h4>IEEE / ACM</h4>
+      <p>Los principios que firma todo ingeniero — <em>actuar en interés del público</em> y respetar la propiedad de terceros — chocan de frente con el modelo de entrenamiento opaco.</p>
+      <ul class="ethics-foot__pills">
+        <li>Público</li><li>Cliente</li><li>Producto</li><li>Profesión</li><li>Juicio</li>
+      </ul>
+    </article>
+
+    <article class="ethics-foot__card ethics-foot__card--accent">
+      <span class="kicker">§ Regulación vigente</span>
+      <h4>UE · AI Act 2024 <span class="ethics-foot__art">Art. 53</span></h4>
+      <p>Obliga a <em>documentar y publicar</em> resúmenes de los datos de entrenamiento de modelos de propósito general.</p>
+      <p class="ethics-foot__sub">EE.UU. aún sin equivalente federal.</p>
+    </article>
+
+    <article class="ethics-foot__card">
+      <span class="kicker">§ Pregunta abierta</span>
+      <h4>¿Cómo se legisla el aprendizaje?</h4>
+      <p>Si el modelo «lee», ¿debe pagar como un lector? Si «transforma», ¿hasta qué punto? El derecho aún no tiene respuesta cerrada.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 9 · VEREDICTO ============ -->
+<section class="section section--verdict" id="s9" data-title="Veredicto">
+  <div class="verdict">
+    <span class="kicker">§ 09 · Cierre y debate · Presenta P7</span>
+    <h2 class="verdict__title" data-split>¿Innovación o expolio?</h2>
+
+    <ul class="verdict__questions">
+      <li>¿Puede una máquina «leer» en sentido legal sin pagar por leer?</li>
+      <li>¿Quién es el autor cuando GPT escribe «al estilo de Borges»?</li>
+      <li>¿Necesitamos una nueva ley de copyright para la era de los modelos?</li>
+      <li>¿Aceptaríais que vuestro código de GitHub entrene Copilot sin permiso? <em>(Doe v. GitHub, 2022 — ya está pasando)</em></li>
+    </ul>
+
+    <div class="verdict__bottom">
+      <div class="verdict__qr" aria-hidden="true">
+        <div class="qr-placeholder"></div>
+        <span>Material complementario</span>
+      </div>
+
+      <div class="verdict__group">
+        <span class="kicker">Grupo 6 · Desarrollo de Software</span>
+        <ul class="verdict__names">
+          <li>Integrante 1</li>
+          <li>Integrante 2</li>
+          <li>Integrante 3</li>
+          <li>Integrante 4</li>
+          <li>Integrante 5</li>
+          <li>Integrante 6</li>
+          <li>Integrante 7</li>
+        </ul>
+      </div>
+
+      <div class="verdict__sources">
+        <span class="kicker">Fuentes</span>
+        <ul>
+          <li><a href="https://www.reuters.com/technology/more-writers-sue-openai-copyright-infringement-over-ai-training-2023-09-11/" target="_blank" rel="noopener">Reuters · Authors Guild demanda · Sept 2023</a></li>
+          <li><a href="https://www.theguardian.com/books/2025/apr/04/us-authors-copyright-lawsuits-against-openai-and-microsoft-combined-in-new-york-with-newspaper-actions" target="_blank" rel="noopener">The Guardian · Consolidación NY · Abr 2025</a></li>
+          <li><a href="https://www.nytimes.com/2023/12/27/business/media/new-york-times-open-ai-microsoft-lawsuit.html" target="_blank" rel="noopener">NYT v. OpenAI · Dic 2023</a></li>
+          <li><a href="https://authorsguild.org/" target="_blank" rel="noopener">Authors Guild · comunicado oficial</a></li>
+          <li><a href="https://www.ieee.org/about/corporate/governance/p7-8.html" target="_blank" rel="noopener">IEEE/ACM Software Engineering Code of Ethics</a></li>
+          <li><a href="https://artificialintelligenceact.eu/article/53/" target="_blank" rel="noopener">AI Act UE · Art. 53 · Transparencia</a></li>
+          <li><a href="https://haveibeentrained.com" target="_blank" rel="noopener">Have I Been Trained · auditoría datasets</a></li>
+          <li>Casos paralelos: <em>Andersen v. Stability AI</em> (imágenes) · <em>Doe v. GitHub Copilot</em> (código)</li>
+        </ul>
+      </div>
+    </div>
+
+    <img class="gavel" id="gavel" data-src="assets/gavel_animation.svg" alt="" aria-hidden="true" />
+
+    <p class="verdict__final">— FIN DEL EXPEDIENTE —</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ AUDIO ============ -->
+<audio id="audioGavel" preload="auto" src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEAQB8AAEAfAAABAAgAAABmYWN0BAAAAAAAAABkYXRhAAAAAA=="></audio>
+<audio id="audioType" preload="auto" loop src="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEAQB8AAEAfAAABAAgAAABmYWN0BAAAAAAAAABkYXRhAAAAAA=="></audio>
+
+<!-- ============ GSAP ============ -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollToPlugin.min.js"></script>
+<!-- SplitText es plugin de pago; usamos fallback custom en main.js si no está -->
+<script src="main.js" defer></script>
+</body>
+</html>

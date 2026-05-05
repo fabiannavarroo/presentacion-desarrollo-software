@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <style>
+      .hammer {
+        transform-origin: 340px 221px;
+        animation: hammerSwing 3s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1 forwards;
+      }
+      .block {
+        animation: blockBounce 3s ease-in-out 1 forwards;
+      }
+      .strike {
+        transform-origin: 180px 275px;
+        opacity: 0;
+        animation: strikeBurst 3s 1 forwards;
+      }
+      .shockwave {
+        transform-origin: 180px 275px;
+        opacity: 0;
+        animation: shockwaveExpand 3s 1 forwards;
+      }
+
+      @keyframes hammerSwing {
+        0% { transform: rotate(75deg); }
+        4% { transform: rotate(74deg); }
+        8% { transform: rotate(76deg); }
+        13.33% { transform: rotate(75deg); animation-timing-function: cubic-bezier(.6,.0,.9,.2); }
+        23.33% { transform: rotate(0deg); animation-timing-function: ease-out; }
+        28.33% { transform: rotate(12deg); animation-timing-function: ease-in-out; }
+        35% { transform: rotate(2deg); animation-timing-function: ease-in-out; }
+        42% { transform: rotate(4deg); animation-timing-function: ease-in-out; }
+        50%, 100% { transform: rotate(0deg); }
+      }
+
+      @keyframes blockBounce {
+        0%, 23.32% { transform: translateY(0); }
+        23.33% { transform: translateY(4px); }
+        25.5% { transform: translateY(-2px); }
+        27.5% { transform: translateY(1px); }
+        30%, 100% { transform: translateY(0); }
+      }
+
+      @keyframes strikeBurst {
+        0%, 23% { opacity: 0; transform: scale(0.4); }
+        23.33% { opacity: 1; transform: scale(0.4); }
+        36.66%, 100% { opacity: 0; transform: scale(1.2); }
+      }
+
+      @keyframes shockwaveExpand {
+        0%, 23% { opacity: 0; transform: scale(0.5); }
+        23.33% { opacity: 1; transform: scale(0.5); stroke-width: 2px; }
+        36.66%, 100% { opacity: 0; transform: scale(4); stroke-width: 0.5px; }
+      }
+    </style>
+
+    <linearGradient id="handleGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6b4d06" />
+      <stop offset="50%" stop-color="#b8860b" />
+      <stop offset="100%" stop-color="#8a6608" />
+    </linearGradient>
+
+    <linearGradient id="headGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d4a24a" />
+      <stop offset="50%" stop-color="#b8860b" />
+      <stop offset="100%" stop-color="#7a5808" />
+    </linearGradient>
+
+    <linearGradient id="blockGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a37408" />
+      <stop offset="100%" stop-color="#5c4205" />
+    </linearGradient>
+
+    <filter id="drop-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="6" dy="12" stdDeviation="6" flood-color="#000" flood-opacity="0.85"/>
+    </filter>
+  </defs>
+
+
+  <g class="block">
+    <ellipse cx="180" cy="305" rx="80" ry="12" fill="rgba(0,0,0,0.6)" />
+    <rect x="100" y="275" width="160" height="30" rx="15" fill="url(#blockGrad)" stroke="#3a2a04" stroke-width="2" />
+    <path d="M 115 277 L 245 277" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-linecap="round" fill="none" />
+  </g>
+
+  <g class="strike" stroke="#c1121f" stroke-width="3" stroke-linecap="round">
+    <line x1="180" y1="265" x2="180" y2="240" />
+    <line x1="165" y1="268" x2="135" y2="250" />
+    <line x1="195" y1="268" x2="225" y2="250" />
+    <line x1="150" y1="275" x2="120" y2="275" />
+    <line x1="210" y1="275" x2="240" y2="275" />
+  </g>
+
+  <ellipse class="shockwave" cx="180" cy="275" rx="15" ry="4" fill="none" stroke="#c1121f" />
+
+  <g class="hammer" filter="url(#drop-shadow)">
+    <rect x="160" y="211" width="180" height="20" rx="10" fill="url(#handleGrad)" />
+    <rect x="190" y="209" width="6" height="24" rx="2" fill="#3a2a04" />
+    <rect x="210" y="209" width="6" height="24" rx="2" fill="#3a2a04" />
+
+    <rect x="150" y="175" width="60" height="92" fill="url(#headGrad)" />
+    
+    <path d="M 155 185 Q 170 220 155 255" fill="none" stroke="#6b4d06" stroke-width="1.5" opacity="0.6" />
+    <path d="M 165 180 Q 185 220 165 260" fill="none" stroke="#6b4d06" stroke-width="1.5" opacity="0.4" />
+
+    <ellipse cx="180" cy="175" rx="30" ry="8" fill="#a37408" />
+    <ellipse cx="180" cy="267" rx="30" ry="8" fill="#5c4205" />
+
+    <ellipse cx="180" cy="175" rx="26" ry="5" fill="rgba(255,255,255,0.18)" />
+  </g>
+</svg>
